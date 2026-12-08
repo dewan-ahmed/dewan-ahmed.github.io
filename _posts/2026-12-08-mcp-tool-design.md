@@ -7,6 +7,8 @@ series: agent-builder
 series_part: 2
 header:
   teaser: "/assets/images/2026/agent-builder-part-2.png"
+  og_image: "/assets/images/2026/agent-builder-part-2.png"
+  og_image_alt: "MCP Won the Tool Layer: part 2 of Field Notes from an Agent Builder"
 tags:
   - ai
   - agents
