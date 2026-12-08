@@ -8,7 +8,7 @@ tags:
   - devrel
 ---
 
-Over the past year, I’ve had a recurring conversations with developer advocates at different companies, different stages, different products. The details change. The frustration doesn’t. They feel like they’re being evaluated by a rulebook that was written for a different role entirely. I’ve written before about [why DevRel is worth every penny you invest in them](https://www.dewanahmed.com/why-paying-devrel/) and the [identity crisis that plagues the role](https://www.dewanahmed.com/identity-crisis-devrel/). But there’s a more specific problem underneath both of those — one that I haven’t seen addressed directly: the measurement standard applied to developer advocacy is unlike any other role in the company.
+Over the past year, I’ve had recurring conversations with developer advocates at different companies, different stages, different products. The details change. The frustration doesn’t. They feel like they’re being evaluated by a rulebook that was written for a different role entirely. I’ve written before about [why DevRel is worth every penny you invest in them](https://www.dewanahmed.com/why-paying-devrel/) and the [identity crisis that plagues the role](https://www.dewanahmed.com/identity-crisis-devrel/). But there’s a more specific problem underneath both of those — one that I haven’t seen addressed directly: the measurement standard applied to developer advocacy is unlike any other role in the company.
 
 After sitting with this long enough, I think I understand why. Developer advocacy is the only role in a technology company that gets held accountable for both what it produces and what it causes. At the same time. With no agreed model for connecting the two.
 
