@@ -58,10 +58,14 @@ plugins:
   - jemoji
   - jekyll-include-cache
 
+twitter:
+  username: dewanahmed
+
 author:
   name   : "Dewan Ahmed"
   avatar : "/assets/images/dewans-photo.jpg"
   bio    : "I love to learn, build and share my experiences."
+  twitter: "dewanahmed"
   links:
     - label: "LinkedIn"
       icon: "fab fa-linkedin"
