@@ -7,6 +7,8 @@ series: agent-builder
 series_part: 1
 header:
   teaser: "/assets/images/2026/agent-builder-part-1.png"
+  og_image: "/assets/images/2026/agent-builder-part-1.png"
+  og_image_alt: "Agents Are Loops: part 1 of Field Notes from an Agent Builder"
 tags:
   - ai
   - agents
