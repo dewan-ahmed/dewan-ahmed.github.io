@@ -14,7 +14,7 @@ tags:
 
 When you build a vendor-neutral developer tool, the hardest design question shows up right after the MVP works: how do you make it easy to adopt out of the box for specific platforms without turning your clean core into a pile of vendor glue?
 
-I ran into this exact question while evolving [factory-doctor](https://github.com/dewan-ahmed/factory-doctor), a small static CLI I wrote in V to run deterministic readiness and post-flight checks for coding agents. It started as a preflight tool (is git available, can the sandbox reach what it needs, are restricted endpoints actually blocked?). After an architectural gap analysis, we decided to extend it to post-flight checks too: catching deleted tests, added skip markers, and unexpected edits to CI workflows before an agent opens a pull request.
+I ran into this exact question while evolving [factory-doctor](https://github.com/dewan-ahmed/factory-doctor), a small static CLI I've been building as a personal hobby project on my own evenings and nights. Written in V, it runs deterministic readiness and post-flight checks for coding agents. It started as a preflight tool (is git available, can the sandbox reach what it needs, are restricted endpoints actually blocked?). After an architectural gap analysis, we decided to extend it to post-flight checks too: catching deleted tests, added skip markers, and unexpected edits to CI workflows before an agent opens a pull request.
 
 Then I asked a natural follow-up: **how do we make this work out of the box for people running Devin, Factory.ai, or Cosmos?**
 
@@ -85,7 +85,7 @@ Devin's environment setup uses repository setup commands and **blueprints** with
 
 The Cosmos row in the first proposal included an optional "OTLP local collector reachability check." The reviewer called it out immediately: nothing in the docs verified that Cosmos uses a local collector, so shipping that check in an "official-looking" preset would have been pure invention.
 
-There was also a non-technical boundary worth respecting: Harness acquired Augment Code's Cosmos, and I work at Harness. Shipping a preset in a personal MIT open-source repo labeled "designed for" an employer's product is a policy and branding call for a human to make, not an agent to default into. Holding Cosmos out of the repo until both the integration points and branding boundary are clear was the right call.
+There was also a non-technical boundary worth respecting: Harness acquired Augment Code's Cosmos, and I work at Harness. Because `factory-doctor` is a personal MIT hobby project I build on my own evenings and nights, shipping a preset labeled "designed for" my employer's product is a policy and branding call for a human to make, not an agent to default into. Holding Cosmos out of the repo until both the integration points and branding boundary are clear was the right call.
 
 ### 4. Four smaller design bugs caught before coding
 
