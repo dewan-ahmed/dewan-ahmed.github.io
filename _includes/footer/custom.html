@@ -1,14 +1,47 @@
 {% if page.mermaid %}
+<style>
+  .mermaid {
+    margin: 1.5rem 0;
+    padding: 1rem;
+    background: #fafafa;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    text-align: center;
+    overflow-x: auto;
+  }
+  .mermaid svg {
+    max-width: 100%;
+    height: auto;
+  }
+</style>
 <script type="module">
   import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
-  mermaid.initialize({ startOnLoad: false, theme: 'neutral' });
-  document.querySelectorAll('pre > code.language-mermaid').forEach((code) => {
+  mermaid.initialize({
+    startOnLoad: false,
+    theme: 'neutral',
+    flowchart: {
+      useMaxWidth: true,
+      htmlLabels: true,
+      nodeSpacing: 36,
+      rankSpacing: 44
+    },
+    sequence: {
+      useMaxWidth: true,
+      wrap: true
+    },
+    themeVariables: {
+      fontSize: '15px'
+    }
+  });
+  const blocks = document.querySelectorAll('pre > code.language-mermaid');
+  let i = 0;
+  for (const code of blocks) {
     const pre = code.parentElement;
     const div = document.createElement('div');
     div.className = 'mermaid';
-    div.textContent = code.textContent;
+    const { svg } = await mermaid.render(`mermaid-diagram-${i++}`, code.textContent.trim());
+    div.innerHTML = svg;
     pre.replaceWith(div);
-  });
-  await mermaid.run();
+  }
 </script>
 {% endif %}
