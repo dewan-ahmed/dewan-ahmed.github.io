@@ -4,6 +4,10 @@ date: 2026-12-09T00:00:00-04:00
 author: Dewan Ahmed
 excerpt: "I asked two AI agents how to make factory-doctor work out of the box with Devin, Factory.ai, and Cosmos. Their design review caught an exit-code clash, an invented check, and a cleaner vendor-neutral architecture before we wrote a line of code."
 mermaid: true
+header:
+  teaser: "/assets/images/2026/vendor-neutral-agent-tools.png"
+  og_image: "/assets/images/2026/vendor-neutral-agent-tools.png"
+  og_image_alt: "Why We Rejected Vendor Presets: designing a vendor-neutral agent preflight tool"
 tags:
   - ai
   - agents
