@@ -35,12 +35,12 @@ factory-doctor init --preset devin|factory-ai|cosmos --out factory-doctor.json
 The idea was to embed three starter configs using V's `$embed_file` (the same mechanism `bootstrap init` already uses) and wire each one into two phases: `--phase preflight` at session start and `--phase postflight` before opening a PR.
 
 ```mermaid
-flowchart LR
-    U[User / Agent] -->|factory-doctor init --preset vendor| CLI[factory-doctor binary]
-    CLI -->|writes embedded vendor JSON| CFG[factory-doctor.json]
-    CFG -->|--phase preflight| PRE[Access + Tool + Denial Checks]
-    CFG -->|--phase postflight| POST[diff + test_integrity + protected_paths]
-    PRE --> R[Standard JSON Report]
+flowchart TD
+    U["User / Agent"] -->|"init --preset vendor"| CLI["factory-doctor binary"]
+    CLI -->|"writes embedded JSON"| CFG["factory-doctor.json"]
+    CFG -->|"--phase preflight"| PRE["Access + Tool +<br/>Denial Checks"]
+    CFG -->|"--phase postflight"| POST["diff + test_integrity +<br/>protected_paths"]
+    PRE --> R["Standard JSON Report"]
     POST --> R
 ```
 
@@ -113,39 +113,41 @@ Instead of baking vendor names into the binary, we split the problem cleanly alo
    - `docs/integrations/devin.md`: wires `--phase postflight` as a blueprint `lint` step, citing Devin's blueprint setup.
 
 ```mermaid
-flowchart TB
-    subgraph Core["factory-doctor binary (vendor-neutral)"]
-        INIT["init --preset generic --output"]
-        PHASE["check --phase preflight | postflight"]
-        EXIT["--fail-exit-code N"]
+flowchart TD
+    subgraph Guides["docs/integrations/ (verified, doc-cited)"]
+        FAC["factory.md<br/>SessionStart + Stop"]
+        DEV["devin.md<br/>Blueprint lint step"]
+        CI["Standard CI<br/>GitHub Actions / JUnit"]
     end
 
-    subgraph Guides["docs/integrations/ (verified, doc-cited)"]
-        FAC["factory.md<br/>hooks.json: SessionStart + Stop<br/>uses --fail-exit-code 2"]
-        DEV["devin.md<br/>Blueprint lint command<br/>Ubuntu 22.04 x86_64"]
-        CI["Standard CI<br/>GitHub Actions / JUnit"]
+    subgraph Core["factory-doctor binary (vendor-neutral)"]
+        PHASE["check --phase preflight | postflight"]
+        EXIT["--fail-exit-code N"]
+        INIT["init --preset generic --output"]
     end
 
     FAC --> PHASE
     FAC --> EXIT
     DEV --> PHASE
     CI --> PHASE
-    INIT -. generates starter .-> PHASE
+    PHASE -. "configured by" .-> INIT
 ```
 
 Comparing the runtime models side by side makes the separation obvious:
 
 ```mermaid
-flowchart LR
+flowchart TD
     subgraph Factory["Factory.ai (Droid)"]
-        F1[SessionStart hook] -->|preflight| F2[factory-doctor check --phase preflight]
-        F3[Stop hook] -->|blocks on exit 2| F4[factory-doctor check --phase postflight --fail-exit-code 2]
+        F1["SessionStart hook"] --> F2["check --phase preflight"]
+        F3["Stop hook (blocks on exit 2)"] --> F4["check --phase postflight<br/>--fail-exit-code 2"]
     end
 
     subgraph Devin["Devin"]
-        D1[Blueprint setup] -->|verify env| D2[factory-doctor check --phase preflight]
-        D3[Blueprint lint step] -->|checked before commit| D4[factory-doctor check --phase postflight]
+        D1["Blueprint setup"] --> D2["check --phase preflight"]
+        D3["Blueprint lint step (before commit)"] --> D4["check --phase postflight"]
     end
+
+    Factory ~~~ Devin
 ```
 
 ## What made this review work
