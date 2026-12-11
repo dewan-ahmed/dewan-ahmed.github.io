@@ -135,6 +135,8 @@ One thing I got wrong the first time: my original version counted *any* failure 
 
 <!-- TODO(Dewan): consider adding the allowlist version you actually use (registry + Git host as must-pass, example.com as must-fail) once you've run it, with its real output. -->
 
+![Animated diagram of a coding agent in a sandbox run with --network none and --read-only. Reading the /work workspace succeeds, while probes to host SSH keys and the open internet are blocked, and factory-doctor reports all three checks as passing.](/assets/images/2026/agent-builder-part-5-flow.gif)
+
 ## Credentials are the other half
 
 Filesystem and network rules keep the agent from finding secrets. Credential design keeps you from handing them over.
