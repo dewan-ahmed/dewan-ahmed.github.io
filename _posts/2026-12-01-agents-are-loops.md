@@ -104,9 +104,103 @@ The `except` block sends errors back to the model as a tool result instead of ra
 
 And the tool returns facts, not prose. factory-doctor prints a JSON report and exits `0` when every critical check passed or `1` when one didn't. A check marked `"critical": false` shows up as a warning without failing the run. The model never has to work out whether "mostly fine" means go.
 
+![Animated diagram of the agent loop: a task goes to the model, the model asks for run_preflight with stop_reason tool_use, the tool returns a JSON result that is appended to the messages, and on turn 2 the model ends with stop_reason end_turn and answers that all critical checks passed. Three guardrails sit below: max_turns, errors returned as results, and tools that return facts.](/assets/images/2026/agent-builder-part-1-flow.gif)
+
 If you've never written this loop by hand, do it once. It's much easier to judge what a framework is selling when you know which parts you could have written yourself in an afternoon.
 
-![Animated diagram of the agent loop: a task goes to the model, the model asks for run_preflight with stop_reason tool_use, the tool returns a JSON result that is appended to the messages, and on turn 2 the model ends with stop_reason end_turn and answers that all critical checks passed. Three guardrails sit below: max_turns, errors returned as results, and tools that return facts.](/assets/images/2026/agent-builder-part-1-flow.gif)
+## Build it yourself
+
+Here's the exact path. You need Python 3, Git, and an Anthropic API key for step 6. Everything before step 6 runs without a key.
+
+**1. Install factory-doctor.** On Linux x86_64, download the release binary and verify it against the published checksums:
+
+```sh
+mkdir agent-loop && cd agent-loop
+curl -fsSLO https://github.com/dewan-ahmed/factory-doctor/releases/download/v0.1.0/factory-doctor-linux-x86_64
+curl -fsSLO https://github.com/dewan-ahmed/factory-doctor/releases/download/v0.1.0/SHA256SUMS.txt
+sha256sum -c SHA256SUMS.txt --ignore-missing
+mv factory-doctor-linux-x86_64 factory-doctor && chmod +x factory-doctor
+export PATH="$PWD:$PATH"
+```
+
+On macOS or anything else, build it from source. Install the V version pinned in the repo's `.v-version` file, clone [factory-doctor](https://github.com/dewan-ahmed/factory-doctor), and run `v -prod -o factory-doctor .`. Either way, the agent calls `factory-doctor` by name, so it has to be on your `PATH`.
+
+**2. Write the checks your agent will run.** Save this as `factory-doctor.json`:
+
+```json
+{
+  "version": 1,
+  "checks": [
+    { "name": "Python 3", "kind": "command", "target": "python3", "args": ["--version"], "timeout_ms": 2000 },
+    { "name": "Git", "kind": "command", "target": "git", "args": ["--version"], "timeout_ms": 2000 },
+    { "name": "Model API reachable", "kind": "tcp", "target": "api.anthropic.com:443", "timeout_ms": 3000 },
+    { "name": "Agent instructions", "kind": "file", "target": "AGENTS.md", "critical": false, "timeout_ms": 500 }
+  ]
+}
+```
+
+Run it yourself before you give it to a model:
+
+```text
+$ factory-doctor check --config factory-doctor.json
+PASS  Python 3 (234 ms)  exit code 0
+PASS  Git (11 ms)  exit code 0
+PASS  Model API reachable (18 ms)  connected to 160.79.104.10:443
+WARN  Agent instructions (0 ms)  path does not exist
+
+WARN: 3 passed, 1 warned, 0 failed in 265 ms
+```
+
+Exit code `0`. The missing `AGENTS.md` is a warning, not a failure, because that check is marked `"critical": false`.
+
+**3. Save the agent.** Create a virtual environment, install the SDK, and save the code from the top of this post as `agent.py`:
+
+```sh
+python3 -m venv .venv
+. .venv/bin/activate
+pip install anthropic
+```
+
+**4. Call the tool without the model.** Check that the Python function returns what the model is going to see:
+
+```sh
+AGENT_MODEL=none python -c 'import agent; print(agent.run_preflight("factory-doctor.json"))'
+```
+
+You should get the same report as JSON. `AGENT_MODEL` only needs a value here because `agent.py` reads it on import.
+
+**5. Test the loop with a fake model.** Save the test from [question 5](#the-five-questions-i-ask-a-framework) below as `test_agent.py` and run `python test_agent.py`. No output means the assertion passed. Still no API key and no network.
+
+**6. Run it against a real model.** Pick a current model ID from [Anthropic's model list](https://platform.claude.com/docs/en/models/overview):
+
+```sh
+export ANTHROPIC_API_KEY=your-key
+export AGENT_MODEL=a-model-id-from-that-list
+python -c 'import agent; print(agent.run_agent("Is this machine ready? Use factory-doctor.json."))'
+```
+
+**7. Break it on purpose.** Add a check for a tool you don't have installed. I used `pytest`:
+
+```json
+{ "name": "Test runner", "kind": "command", "target": "pytest", "args": ["--version"], "timeout_ms": 2000 },
+```
+
+Now factory-doctor exits `1`:
+
+```text
+PASS  Python 3 (111 ms)  exit code 0
+PASS  Git (10 ms)  exit code 0
+FAIL  Test runner (0 ms)  executable "pytest" was not found
+PASS  Model API reachable (10 ms)  connected to 160.79.104.10:443
+WARN  Agent instructions (0 ms)  path does not exist
+
+FAIL: 3 passed, 1 warned, 1 failed in 132 ms
+```
+
+Run step 6 again. This time the tool result has a failed check with the code `executable_not_found`, and the model has to say what's missing instead of saying the machine is ready. That's the whole loop: the model asks, the tool answers with facts, and the model reasons over them.
+
+Want a second tool? Install [flowfacts](https://github.com/dewan-ahmed/flowfacts) and wrap `flowfacts pipeline --provider jenkins --file Jenkinsfile` the same way: one more entry in `TOOLS` and one more function in `HANDLERS`. In [part 2]({% post_url 2026-12-08-mcp-tool-design %}), that same command becomes an MCP server.
+
 
 ## What the loop doesn't give you
 
