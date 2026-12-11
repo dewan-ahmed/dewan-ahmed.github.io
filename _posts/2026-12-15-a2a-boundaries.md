@@ -165,8 +165,6 @@ If you built against the 0.3 spec, 1.0 is a real migration: methods were renamed
 
 I checked the JSON above against the 1.0 Python SDK's types. Please do the same with anything you copy from a blog, including this one.
 
-<!-- TODO(Dewan): if validating against the SDK caught a 0.3-era habit in your first draft of these examples, name it here. One real mistake is a better warning than the list above. -->
-
 ## When A2A earns its keep
 
 This is the table I go through before adding an A2A hop:
