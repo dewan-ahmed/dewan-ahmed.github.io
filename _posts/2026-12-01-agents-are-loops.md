@@ -110,6 +110,8 @@ If you've never written this loop by hand, do it once. It's much easier to judge
 
 ## Build it yourself
 
+The tool in this loop is [factory-doctor](https://github.com/dewan-ahmed/factory-doctor), a small MIT-licensed CLI I wrote that checks whether a machine is ready for an agent to start work. You give it a JSON file of checks: does this command run, does this file exist, can I reach this host. It runs them and reports each result as text or JSON, with a stable exit code. It's a single binary of about 2 MB, written in V, with nothing to install beside it. That's why it makes a good first tool: it's deterministic, fast, and safe to run on your own laptop.
+
 Here's the exact path. You need Python 3, Git, and an Anthropic API key for step 6. Everything before step 6 runs without a key.
 
 **1. Install factory-doctor.** On Linux x86_64, download the release binary and verify it against the published checksums:
