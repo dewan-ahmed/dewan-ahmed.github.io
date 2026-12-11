@@ -165,6 +165,8 @@ If you built against the 0.3 spec, 1.0 is a real migration: methods were renamed
 
 I checked the JSON above against the 1.0 Python SDK's types. Please do the same with anything you copy from a blog, including this one.
 
+![Animated diagram: my agent and a platform team's agent on either side of an organizational boundary. My agent fetches the Agent Card, sends a message, answers an input-required question about which secret store to use, and receives a completed task with artifacts.](/assets/images/2026/agent-builder-part-3-flow.gif)
+
 ## When A2A earns its keep
 
 This is the table I go through before adding an A2A hop:
