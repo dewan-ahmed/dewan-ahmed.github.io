@@ -106,6 +106,8 @@ And the tool returns facts, not prose. factory-doctor prints a JSON report and e
 
 If you've never written this loop by hand, do it once. It's much easier to judge what a framework is selling when you know which parts you could have written yourself in an afternoon.
 
+![Animated diagram of the agent loop: a task goes to the model, the model asks for run_preflight with stop_reason tool_use, the tool returns a JSON result that is appended to the messages, and on turn 2 the model ends with stop_reason end_turn and answers that all critical checks passed. Three guardrails sit below: max_turns, errors returned as results, and tools that return facts.](/assets/images/2026/agent-builder-part-1-flow.gif)
+
 ## What the loop doesn't give you
 
 The 50-line version is fine on a laptop. It falls apart once a task outlasts one sitting, needs a person to sign off, or spends real money. That's where frameworks earn their keep, and it's where I'd spend my evaluation time:
