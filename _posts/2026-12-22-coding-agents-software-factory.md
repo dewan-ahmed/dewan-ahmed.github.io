@@ -42,6 +42,8 @@ None of this is new. We've been doing the same work for CI runners and build far
 
 In November I wrote four small, vendor-neutral CLIs in V while working through this. They're early, and each one exists because I kept hitting the same failure.
 
+![Animated diagram of the software factory around a coding agent: factory-doctor preflight, AGENTS.md, the agent session with flowfacts and artifact-bridge, a runway budget check, and CI plus human review. The first run stops at preflight with executable_not_found and exit 1; the second run reaches a PR ready for review.](/assets/images/2026/agent-builder-part-4-flow.gif)
+
 ## Fail before the expensive part
 
 The failure I hate most is the one that shows up forty minutes into a session, when the agent finally tries to run the tests. [factory-doctor](https://github.com/dewan-ahmed/factory-doctor) is my answer to that. You give it a config of checks, it runs them in milliseconds, and it returns stable JSON and exit codes.
