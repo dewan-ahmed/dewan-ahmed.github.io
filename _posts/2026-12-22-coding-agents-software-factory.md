@@ -154,6 +154,26 @@ What has helped me:
 - CI the agent has to pass: formatting, lint, tests, and the build. If it can run the same checks locally, it fixes most failures before I ever see them.
 - A second reviewer, human or agent. I've been having a separate agent review my own drafts, including this series, and it catches different things than I do.
 
+## The editor side has a protocol too
+
+In [part 2]({% post_url 2026-12-08-mcp-tool-design %}) I compared MCP to the Language Server Protocol. The closer copy of LSP is the [Agent Client Protocol](https://agentclientprotocol.com/) (ACP), which standardizes how an editor, or any other client, talks to a coding agent. It borrows LSP's shape almost exactly: JSON-RPC 2.0, the client starts the agent as a subprocess and talks to it over stdio, and both sides negotiate capabilities in `initialize`. A session is `session/new`, then `session/prompt`. The agent streams `session/update` notifications for its plan and tool calls, and calls `session/request_permission` before it acts.
+
+The three protocols in this series don't compete. They connect different things:
+
+| Protocol | Connects | Covered in |
+| --- | --- | --- |
+| MCP | An agent to its tools and data | [Part 2]({% post_url 2026-12-08-mcp-tool-design %}) |
+| ACP | A client (editor, terminal, another agent) to a coding agent | This part |
+| A2A | An agent to an independent agent, often across a boundary | [Part 3]({% post_url 2026-12-14-a2a-boundaries %}) |
+
+They meet in one place: the client passes the user's MCP servers to the agent in `session/new`, and the agent connects to them itself.
+
+One warning about the name. IBM's BeeAI project also had an "ACP", the Agent Communication Protocol, for messaging between agents. It [merged into A2A](https://agentclientprotocol.com/get-started/related-protocols) and its repository was archived in August 2025. If an article puts "ACP" next to BeeAI or agent-to-agent messaging, it means that one.
+
+Why I care about this for the factory: the [list of agents](https://agentclientprotocol.com/get-started/agents) that speak ACP now includes Gemini CLI, GitHub Copilot CLI (in preview), and Codex and the Claude Agent SDK through adapters, and the [clients](https://agentclientprotocol.com/get-started/clients) include Zed, JetBrains IDEs, and several Neovim plugins. Once the agent is swappable the way a language server is, what's left to get right is everything else in this post: preflight, repo instructions, compact tools, scoped credentials, and a budget.
+
+Two caveats before you build on it. `session/request_permission` gives you one standard place for a human approval step, but the spec lets clients auto-allow based on user settings, so treat it as UX, not a security boundary. That's the sandbox's job, which is part 5. And stdio is the only transport ACP defines today. A remote transport over Streamable HTTP is still [being specified](https://agentclientprotocol.com/protocol/v1/transports), and background agents running in a sandbox will need it.
+
 ## Where I think coding agents are heading
 
 I think background agents become the default. The IDE copilot isn't going away, but more of the work moves to agents that run in a sandbox, open a PR, and wait for review. Once that happens, the factory matters more than the editor.
