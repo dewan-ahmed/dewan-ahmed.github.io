@@ -23,8 +23,6 @@ When I go back through the slow ones, the model is rarely the thing I'd fix firs
 
 A smarter model wouldn't have rescued any of those sessions. Every one of them was a problem with the environment the agent got dropped into, and I've started calling that environment the factory. In [part 1]({% post_url 2026-12-01-agents-are-loops %}) I said deterministic work belongs in tools. This post is what that looks like when the agent writes code for a living.
 
-<!-- TODO(Dewan): one real session that went sideways for one of the reasons above (what the task was, what it hit, how long it ran) would make a better opening than the list. -->
-
 ## The factory around the agent
 
 When I say "software factory," I mean everything around a coding agent session:
