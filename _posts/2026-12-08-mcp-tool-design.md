@@ -94,6 +94,8 @@ It's a small server, but three lines in it are there on purpose, and they're the
 
 **`structured_output=True` returns the JSON twice.** The SDK sends it as `structuredContent`, which a program can validate against the tool's output schema, and as text content for hosts that only show text. Without the flag, a bare `dict` return type stays text-only.
 
+![Animated diagram of a coding agent calling the pipeline-facts MCP server over stdio. A first call with provider gitlab is rejected by the JSON Schema with the allowed values. A retry with provider jenkins reaches the server, which runs flowfacts against the Jenkinsfile and returns structuredContent with stages, dependencies, credential IDs, and unresolved items.](/assets/images/2026/agent-builder-part-2-flow.gif)
+
 ## Design tools for tasks, not endpoints
 
 The most common MCP mistake I see is one REST taught all of us: wrap every endpoint as a tool. Your issue tracker has 60 API operations, so your MCP server has 60 tools.
