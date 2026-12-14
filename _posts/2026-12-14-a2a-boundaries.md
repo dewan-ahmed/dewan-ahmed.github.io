@@ -17,7 +17,7 @@ tags:
 
 {% include agent-builder-series.html %}
 
-This series is my field notes from building with agents and the small tools they call. Each part takes one layer of the stack, from the loop itself to the sandbox it runs in, and what I learned from trying it. This part is about A2A: what the protocol gives you, where its moving parts are worth it, and why I think most subagents inside one codebase don't need it.
+This series is my field notes from building with agents and the small tools they call. Each part takes one layer of the stack, from the loop itself to the sandbox it runs in, and shares what I learned from trying it. This part is about A2A: what the protocol gives you, where its moving parts are worth it, and why I think most subagents inside one codebase don't need it.
 
 [Part 2]({% post_url 2026-12-08-mcp-tool-design %}) ended with a question: what do you do when the thing on the other end of a call isn't a tool but another agent?
 
