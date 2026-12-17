@@ -1,6 +1,6 @@
 ---
 title: "Coding Agents Are a Software Factory Problem"
-date: 2026-12-22T00:00:00-04:00
+date: 2026-12-17T00:00:00-04:00
 author: Dewan Ahmed
 excerpt: "When a coding agent fails, the model is rarely the first thing to fix. Preflight checks, repo instructions, compact tools, scoped credentials, and budgets matter more."
 series: agent-builder
@@ -22,8 +22,6 @@ Most of my agent time this year went into coding agents. Not building them, usin
 When I go back through the slow ones, the model is rarely the thing I'd fix first. The session started on a machine without the test runner. It couldn't reach the internal package registry. It spent forty turns exploring a repo with no instructions. It fetched an artifact that turned out to be a login page. Nobody told it when to stop spending.
 
 A smarter model wouldn't have rescued any of those sessions. Every one of them was a problem with the environment the agent got dropped into, and I've started calling that environment the factory. In [part 1]({% post_url 2026-12-01-agents-are-loops %}) I said deterministic work belongs in tools. This post is what that looks like when the agent writes code for a living.
-
-<!-- TODO(Dewan): one real session that went sideways for one of the reasons above (what the task was, what it hit, how long it ran) would make a better opening than the list. -->
 
 ## The factory around the agent
 
