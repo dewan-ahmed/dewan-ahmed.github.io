@@ -14,9 +14,9 @@ tags:
   - aws
 ---
 
-Draw a line from a datacenter to an AWS VPC. Label it "private." Put a green box around both ends. The diagram looks tidy, but the box makes a claim the line can't support: that the datacenter and the VPC are inside the same boundary.
+Engineers hear "private AWS link" (Direct Connect, VPN, or PrivateLink) and make a familiar leap: if packets stay off the public internet, AWS must be "inside the network." A regulated CISO asks a different question: whose controls apply on the other end? **Private transport is not a private trust boundary.** Even over a private wire, AWS is still a third party with its own hardware, control plane, and audit scope.
 
-I'd keep the line and redraw the box. **Private transport is not a private trust boundary.** Keeping packets off the public internet solves a routing problem. It doesn't tell you whose controls apply at the destination, who operates them, or what evidence an auditor can inspect.
+If you're a Forward Deployed Engineer (FDE), this post shows you how a regulated CISO draws that boundary and how to answer in architecture review: keep regulated workloads physically on-prem by default, and treat any private AWS route as a documented exception that needs explicit CISO approval.
 
 ![Animated architectural diagram contrasting the engineer's private-network mental model against the CISO's compliance and audit boundary](/assets/images/2026/regulated-on-prem-boundary.gif)
 
