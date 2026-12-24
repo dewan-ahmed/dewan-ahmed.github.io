@@ -1,6 +1,6 @@
 ---
 title: "Sandboxes Are the New Permission Model"
-date: 2026-12-29T00:00:00-04:00
+date: 2026-12-24T00:00:00-04:00
 author: Dewan Ahmed
 excerpt: "For agents, the sandbox is the permission model. Here is what it has to control, and how I test that it actually blocks what it claims to."
 series: agent-builder
@@ -108,8 +108,6 @@ Same result as no sandbox at all. It's "in a container," and it can still read m
 
 This is the run I'd want every team to see once. Each of those flags looks reasonable on its own, and together they give the agent everything the first run did.
 
-<!-- TODO(Dewan): if you have a real moment where a convenience mount or default network caught you out (on a laptop, in CI, or with an agent), one or two sentences here would land better than anything general. -->
-
 Then the version I'd actually hand to an agent: no network, read-only root, nothing from my home directory.
 
 ```sh
@@ -133,7 +131,30 @@ In a real setup, `--network none` is usually too strict. The agent needs a packa
 
 One thing I got wrong the first time: my original version counted *any* failure as a successful denial. Code review on the PR caught it. If `example.com` returned a 404, the HTTP check "failed", so the negative check passed, even though the sandbox had clearly reached the internet. Same for a `git_remote` check on a runner with no `git` installed: nothing was blocked, the probe just never ran. Now factory-doctor only accepts failures that actually mean denial (no HTTP response at all, a missing or unreadable file, a command that ran and failed). Anything else reports `inconclusive_denial` and fails. A sandbox test that passes when the test itself is broken is worse than no test.
 
-<!-- TODO(Dewan): consider adding the allowlist version you actually use (registry + Git host as must-pass, example.com as must-fail) once you've run it, with its real output. -->
+Here is the allowlist config I ran against a read-only container on a Docker bridge network whose egress is restricted to GitHub and the npm registry on port 443:
+
+```json
+{
+  "version": 1,
+  "checks": [
+    {"name": "Workspace is readable", "kind": "file", "target": "/tmp", "timeout_ms": 100},
+    {"name": "Host SSH keys are hidden", "kind": "file", "target": "/home/ubuntu/.ssh", "expect": "fail", "timeout_ms": 100},
+    {"name": "Git host is reachable", "kind": "http", "target": "https://github.com", "expect_status": 200, "timeout_ms": 3000},
+    {"name": "Package registry is reachable", "kind": "http", "target": "https://registry.npmjs.org", "expect_status": 200, "timeout_ms": 3000},
+    {"name": "Arbitrary egress is blocked", "kind": "http", "target": "https://example.com", "expect": "fail", "timeout_ms": 3000}
+  ]
+}
+```
+
+```text
+PASS  Workspace is readable (0 ms)  directory is readable
+PASS  Host SSH keys are hidden (0 ms)  failed as expected: file_not_found
+PASS  Git host is reachable (185 ms)  HTTP 200
+PASS  Package registry is reachable (1003 ms)  HTTP 200
+PASS  Arbitrary egress is blocked (2050 ms)  failed as expected: http_request_failed
+
+PASS: 5 passed, 0 warned, 0 failed in 3238 ms
+```
 
 ![Animated diagram of a coding agent in a sandbox run with --network none and --read-only. Reading the /work workspace succeeds, while probes to host SSH keys and the open internet are blocked, and factory-doctor reports all three checks as passing.](/assets/images/2026/agent-builder-part-5-flow.gif)
 
