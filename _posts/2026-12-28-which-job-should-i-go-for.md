@@ -151,4 +151,4 @@ My suggestion: **go for the role whose gap you'd actually enjoy closing.** If th
 
 You don't need me, or anyone else, to do any of this. The postings are public, and an AI tool can build the diff and the plan. So start with one role and one search today.
 
-Once you know which job you're going for, the next question is how to get it without disappearing into a pile of applications. I'll cover that in part two.
+Once you know which job you're going for, the next question is how to get it without disappearing into a pile of applications. That's part two: [Found the Right Job? Don't Just Click Easy Apply]({% post_url 2026-12-28-dont-just-click-easy-apply %}).
