@@ -74,7 +74,15 @@ You'll end up with something like 25 skills and 5 to 10 required experiences. Th
 
 Keep the counts. A skill that shows up in 26 of 28 postings is a requirement. One that shows up twice is somebody's preference.
 
-Now write your **SOURCE** list: your current skills and experience. Write this one yourself, because the AI doesn't know what you've done. Add a line of proof next to each item. "SQL" is weak. "SQL: wrote the monthly sales report queries for two years" is something you can defend in an interview.
+Now create your **SOURCE** list: your current skills and experience. You don't have to start from a blank page. Attach your current resume and a snapshot of your LinkedIn profile (a PDF or screenshots) so the AI tool has more context:
+
+```text
+Attached are my resume and my LinkedIn profile. Create a SOURCE list
+of my skills and experience. Next to each item, add the proof you
+found. If there is no proof, write "no proof" instead of guessing.
+```
+
+Then go through the list yourself. The AI only knows what you've written down, so add what's missing and remove what you can't back up. "SQL" is weak. "SQL: wrote the monthly sales report queries for two years" is something you can defend in an interview.
 
 Then ask for the diff:
 
@@ -91,7 +99,17 @@ Keep the posting counts. Do not assume skills I haven't listed.
 
 Each group has a use. Matches go at the top of your resume, starting with the [summary statement]({% post_url 2021-04-08-writing-resume-summary %}). Partials are often the quickest wins. Extras can move down the page, or off it, which also helps you [keep the resume short]({% post_url 2022-06-30-one-page-resume %}). Gaps go to the next step.
 
-Two cautions. Remove your address, phone number, and anything confidential about your employer before pasting. And check the output against a few postings yourself, since AI tools can miscount and merge things that aren't the same.
+Since the AI tool already has your resume and LinkedIn profile, ask it to improve them too:
+
+```text
+Based on the diff, suggest changes to my resume and LinkedIn profile
+for this role. Show me the current text and your suggested text.
+Do not add any skill or experience I don't have.
+```
+
+Treat these as suggestions. If a line doesn't sound like you, or you couldn't explain it in an interview, leave it out.
+
+Two cautions. Remove your address, phone number, and anything confidential about your employer before you paste or attach anything. And check the output against a few postings yourself, since AI tools can miscount and merge things that aren't the same.
 
 ## Step 5: Turn the gap into a plan
 
