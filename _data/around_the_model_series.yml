@@ -1,0 +1,12 @@
+title: "Everything Around the Model"
+parts:
+  - part: 1
+    title: "State That Survives a Crash (and Retries That Don't Double-Send)"
+  - part: 2
+    title: "Agent Identity and Scoped Permissions"
+  - part: 3
+    title: "Memory Beyond Long Context Windows"
+  - part: 4
+    title: "What to Log When a Run Goes Wrong (and How to Replay It)"
+  - part: 5
+    title: "Golden Datasets, Evals, and Where Training Actually Fits"
